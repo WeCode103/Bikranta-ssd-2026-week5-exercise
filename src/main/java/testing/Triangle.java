@@ -100,7 +100,7 @@ public class Triangle {
      */
     public int getPerimeter() {
         // LEGACY BUG: calculates sideA + sideB + sideB instead of sideC!
-        return sideA + sideB + sideB;
+        return sideA + sideB + sideC;
     }
 
     /**
@@ -112,7 +112,7 @@ public class Triangle {
      */
     public int getAverageLength() {
         // LEGACY BUG: divides sideC by 3 first due to precedence!
-        return sideA + sideB + sideC / 3;
+        return (sideA + sideB + sideC) / 3;
     }
 
     /**
