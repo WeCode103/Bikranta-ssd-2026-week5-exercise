@@ -98,11 +98,17 @@ public class Step1TriangleClassificationTest {
         // Mutate clone
         cloned.setSides(10, 20, 30);
 
-        // Original remains equilateral
+        // The original retains its exact side lengths and classification.
+        assertEquals(5, original.getSideA());
+        assertEquals(5, original.getSideB());
+        assertEquals(5, original.getSideC());
         assertTrue(original.isEquilateral());
         assertFalse(original.isScalene());
 
-        // Clone has updated scalene state
+        // The clone owns its independent state after mutation.
+        assertEquals(10, cloned.getSideA());
+        assertEquals(20, cloned.getSideB());
+        assertEquals(30, cloned.getSideC());
         assertTrue(cloned.isScalene());
         assertFalse(cloned.isEquilateral());
     }
