@@ -30,9 +30,10 @@ public class Step3EdgeCasesAndCoverageTest {
     @DisplayName("Negative side lengths are converted to absolute positive values")
     void testNegativeSideInputs(int a, int b, int c) {
         Triangle tri = new Triangle(a, b, c);
-        assertTrue(tri.getSideA() > 0, "Side A must be strictly positive");
-        assertTrue(tri.getSideB() > 0, "Side B must be strictly positive");
-        assertTrue(tri.getSideC() > 0, "Side C must be strictly positive");
+        assertEquals(Math.abs(a), tri.getSideA(), "Side A must be normalized with Math.abs()");
+        assertEquals(Math.abs(b), tri.getSideB(), "Side B must be normalized with Math.abs()");
+        assertEquals(Math.abs(c), tri.getSideC(), "Side C must be normalized with Math.abs()");
+        assertTrue(tri.isEquilateral(), "Equal absolute side lengths must classify as equilateral");
     }
 
     @Test
