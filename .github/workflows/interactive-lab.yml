@@ -3,7 +3,7 @@ name: "SSD Week 5: Unit Testing & JUnit 5 Lab"
 on:
   push:
     branches:
-      - "**"
+      - "main"
   workflow_dispatch:
 
 permissions:
